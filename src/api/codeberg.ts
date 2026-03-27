@@ -5,7 +5,9 @@ export interface CBRepo {
   empty: boolean; archived: boolean; default_branch: string; topics: string[];
   stars_count: number; forks_count: number;
   owner: { login: string; full_name: string };
-  created: string; updated: string;
+  // Gitea API uses created_at / updated_at (NOT created / updated)
+  // "created" is the original source repo creation date — unreliable for sync checks
+  created_at: string; updated_at: string;
 }
 
 export interface CBUser { id: number; login: string; full_name: string; email: string }

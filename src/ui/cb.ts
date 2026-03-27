@@ -16,13 +16,13 @@ function repoLine(r: CBRepo): string {
 }
 
 function repoHint(r: CBRepo): string {
-  const pushed = r.updated ? new Date(r.updated).toLocaleDateString() : "?";
+  const pushed = r.updated_at ? new Date(r.updated_at).toLocaleDateString() : "?";
   return `${r.stars_count} stars  ${r.forks_count} forks  updated ${pushed}  ${r.default_branch}`;
 }
 
 export async function runCbManage(config: Config): Promise<void> {
   const { resolveCodebergToken } = await import("../utils/resolve-token.ts");
-  const cbToken= await resolveCodebergToken(config);
+  const cbToken = await resolveCodebergToken(config);
   const cb = new CodebergClient(cbToken, config.codeberg.baseUrl);
   log.header("iceberg — Manage Codeberg Repos");
 
@@ -70,7 +70,7 @@ export async function runCbManage(config: Config): Promise<void> {
       console.log("  " + kleur.gray("─".repeat(col + 36)));
       for (const r of repos) {
         const tags  = [r.private ? kleur.red("priv") : "", r.mirror ? kleur.cyan("mirror") : "", r.fork ? kleur.yellow("fork") : ""].filter(Boolean).join(" ");
-        const upd   = r.updated ? new Date(r.updated).toLocaleDateString() : "?";
+        const upd   = r.updated_at ? new Date(r.updated_at).toLocaleDateString() : "?";
         const name  = kleur.bold(r.name).padEnd(col - r.owner.login.length - 1);
         const owner = kleur.gray(r.owner.login + "/");
         console.log("  " + owner + name + "  " + (r.default_branch ?? "").padEnd(14) + "  " + kleur.gray(upd) + (tags ? "  " + tags : ""));
@@ -101,7 +101,7 @@ export async function runCbManage(config: Config): Promise<void> {
         ["Stars:",       String(r.stars_count)],
         ["Forks:",       String(r.forks_count)],
         ["Topics:",      r.topics?.join(", ") || kleur.gray("(none)")],
-        ["Updated:",     r.updated ? new Date(r.updated).toLocaleString() : "?"],
+        ["Updated:",     r.updated_at ? new Date(r.updated_at).toLocaleString() : "?"],
       ]);
       log.blank();
       continue;
