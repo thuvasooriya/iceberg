@@ -1,0 +1,29 @@
+{
+  "name": "iceberg",
+  "version": "1.2.0",
+  "description": "Mirror and sync GitHub repositories to Codeberg — bidirectional, interactive CLI",
+  "module": "index.ts",
+  "type": "module",
+  "bin": {
+    "iceberg": "./index.ts"
+  },
+  "private": true,
+  "scripts": {
+    "start":     "bun run index.ts",
+    "dev":       "bun --watch run index.ts",
+    "typecheck": "bunx tsc --noEmit",
+    "build":     "mkdir -p dist && bun build index.ts --compile --minify --bytecode --outfile dist/iceberg",
+    "install-bin": "cp dist/iceberg ~/.local/bin/iceberg && echo 'installed to ~/.local/bin/iceberg'",
+    "release":   "bun run build && bun run install-bin",
+    "help":      "bun run index.ts --help"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "@clack/prompts": "^1.1.0",
+    "@napi-rs/keyring": "^1.2.0",
+    "kleur": "^4.1.5"
+  }
+}
